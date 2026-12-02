@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>New Approval Request</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen p-8">
+    <div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-md border border-slate-200">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-slate-800">New Approval Request</h1>
+            <a href="/dashboard" class="text-blue-600 hover:underline text-sm font-medium">Stakeholder Dashboard →</a>
+        </div>
+
+        <form method="POST" class="space-y-4">
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Applicant Name</label>
+                <input type="text" name="name" placeholder="e.g., Zaid Bin Mushtaq" required
+                       class="w-full p-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Department</label>
+                <select name="department" class="w-full p-2.5 border border-slate-300 rounded-lg bg-white">
+                    <option value="IT & Infrastructure">IT & Infrastructure</option>
+                    <option value="Finance & Procurement">Finance & Procurement</option>
+                    <option value="Academic Events">Academic Events</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Estimated Budget (INR)</label>
+                    <input type="number" name="amount" placeholder="e.g., 125000" required
+                           class="w-full p-2.5 border border-slate-300 rounded-lg">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Urgency Level</label>
+                    <select name="urgency" class="w-full p-2.5 border border-slate-300 rounded-lg bg-white">
+                        <option value="1">1 - Low</option>
+                        <option value="3">3 - Medium</option>
+                        <option value="5">5 - Critical</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Proposal Justification</label>
+                <textarea name="description" rows="4" placeholder="Describe the purpose, vendor quotes, and timeline..." required
+                          class="w-full p-2.5 border border-slate-300 rounded-lg"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                Submit for AI Assessment
+            </button>
+        </form>
+    </div>
+</body>
+</html>

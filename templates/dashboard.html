@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stakeholder Assistive Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen p-8">
+    <div class="max-w-5xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800">Stakeholder Assistive Dashboard</h1>
+                <p class="text-sm text-slate-500">AI-assisted risk scoring & executive summaries for approval governance</p>
+            </div>
+            <a href="/" class="bg-slate-800 text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-slate-900">
+                + New Request
+            </a>
+        </div>
+
+        {% if not requests %}
+        <div class="bg-white p-10 rounded-xl shadow text-center text-slate-500">
+            No requests submitted yet. Click <strong>+ New Request</strong> to test the AI/ML pipeline.
+        </div>
+        {% endif %}
+
+        <div class="space-y-5">
+            {% for req in requests %}
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-8 {% if 'Low Risk' in req.ml_prediction %}border-green-500{% else %}border-amber-500{% endif %}">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-200 text-slate-700">
+                            {{ req.department }}
+                        </span>
+                        <h2 class="text-xl font-bold text-slate-900 mt-2">
+                            {{ req.applicant_name }} — ₹{{ "{:,.2f}".format(req.amount) }}
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Urgency Score: {{ req.urgency }}/5</p>
+                        <p class="text-sm text-slate-700 mt-3">{{ req.description }}</p>
+                    </div>
+
+                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase
+                        {% if req.status == 'Approved' %}bg-green-100 text-green-800
+                        {% elif req.status == 'Rejected' %}bg-red-100 text-red-800
+                        {% else %}bg-yellow-100 text-yellow-800{% endif %}">
+                        {{ req.status }}
+                    </span>
+                </div>
+
+                <!-- AI & ML Assistive Insights Box -->
+                <div class="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="text-sm font-bold text-blue-900">
+                        ML Risk Assessment: {{ req.ml_prediction }}
+                    </p>
+                    <div class="text-sm text-slate-800 mt-2 whitespace-pre-line">{{ req.ai_summary }}</div>
+                </div>
+
+                <!-- Human-in-the-Loop Action Buttons -->
+                {% if req.status == 'Pending' %}
+                <div class="mt-4 flex gap-3">
+                    <a href="/action/{{ req.id }}/Approved"
+                       class="bg-green-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-green-700">
+                        Approve
+                    </a>
+                    <a href="/action/{{ req.id }}/Rejected"
+                       class="bg-red-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-red-700">
+                        Reject
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
